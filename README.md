@@ -49,7 +49,7 @@ Each computer needs Node.js 20+ and [Claude Code](https://docs.anthropic.com/en/
 On the dashboard, choose **Open on your phone** and scan the QR code with the app. On a Mac, click **Open in the Crewdesk Mac app**. Each app gets its own sign-in, which you can sign out from the dashboard.
 
 - **Mac:** the app isn't notarized yet. The first time, right-click Crewdesk.app, choose **Open**, then **Open** again. Move it to Applications so it can update itself.
-- **Android:** allow installs from your browser or file manager when Android asks.
+- **Android:** allow installs from your browser or file manager when Android asks. Because Crewdesk isn't on the Play Store, Google Play Protect may suggest a scan: choose **Install without scanning** (under More details) or let it scan.
 
 ## Updates
 
