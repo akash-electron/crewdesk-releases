@@ -17,6 +17,10 @@ This repository holds Crewdesk's releases: the server, the Mac and Android apps,
 
 ## Install the server
 
+**Easiest: on a Mac, with no terminal.** Download `Crewdesk-mac.zip`, open Crewdesk and choose **Start a new team**. It runs the team in the background, starts it at login and signs you in as the owner. Your team can reach it while that Mac is on and awake.
+
+For a team that needs it all day, install it on a computer that stays on:
+
 **Windows** (recommended for an always-on office PC). In PowerShell:
 ```powershell
 irm https://raw.githubusercontent.com/akash-electron/crewdesk-releases/main/get.ps1 | iex
@@ -51,7 +55,7 @@ Each computer needs Node.js 20+ and [Claude Code](https://docs.anthropic.com/en/
 
 On the dashboard, choose **Open on your phone** and scan the QR code with the app. On a Mac, click **Open in the Crewdesk Mac app**. Each app gets its own sign-in, which you can sign out from the dashboard.
 
-- **Mac:** the app isn't notarized yet. The first time, right-click Crewdesk.app, choose **Open**, then **Open** again. Move it to Applications so it can update itself.
+- **Mac:** the app isn't notarized yet. The first time, right-click Crewdesk.app, choose **Open**, then **Open** again. It offers to move itself to Applications, where it can update itself.
 - **Android:** allow installs from your browser or file manager when Android asks. Because Crewdesk isn't on the Play Store, Google Play Protect may suggest a scan: choose **Install without scanning** (under More details) or let it scan.
 
 ## Updates
