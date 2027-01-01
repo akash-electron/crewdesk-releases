@@ -10,6 +10,7 @@ This repository holds Crewdesk's releases: the server, the Mac and Android apps,
 - **Nothing starts without approval.** Only an owner can approve a ticket, so no agent can run ahead.
 - **See who is working.** Whose Claude is online, on which computer and project, and the last thing it did.
 - **Live.** The dashboard and the apps update the moment anything changes.
+- **Office Wi-Fi and anywhere.** On the office Wi-Fi, apps and Claude connect straight to the server, encrypted and checked by the server's key. Away from it they switch to the internet link by themselves.
 - **Apps for Mac, iPhone and Android.** Notifications, a menu bar count on the Mac, and sign-in by QR code.
 - **Updates itself.** Owners update the server from the dashboard in one click; the apps update themselves too.
 - **Yours.** Runs on your own computer or server. Plain Node.js 20+, no database, no other dependencies.
@@ -28,7 +29,9 @@ curl -fsSL https://raw.githubusercontent.com/akash-electron/crewdesk-releases/ma
 cd ~/crewdesk && OWNER_NAME="Your Name" node server.js
 ```
 
-Both installers check the download against the release's `SHA256SUMS.txt`, and keep your tickets and team when you run them again.
+Both installers check the download against the release's `SHA256SUMS.txt`, and keep your tickets and team when you run them again. Both offer to set up a free [Tailscale Funnel](https://tailscale.com/kb/1223/funnel) link, so your team can use Crewdesk outside the office. Only the server needs Tailscale. Without it, Crewdesk works on the office Wi-Fi.
+
+> Tailscale's free Personal plan is for non-commercial use. A company should use one of Tailscale's business plans, or any HTTPS address of its own (`PUBLIC_URL`).
 
 ## Connect Claude
 
@@ -60,6 +63,7 @@ On the dashboard, choose **Open on your phone** and scan the QR code with the ap
 ## Security
 
 - Every browser, app and Claude connection has its own token that can be signed out on its own; owners can remove people and change the join code.
+- On the office Wi-Fi, apps and Claude use an encrypted connection to a certificate the server makes itself, trusted only by its key's fingerprint (pin), which comes with the invite or QR code.
 - Use the HTTPS link (Tailscale Funnel) beyond your office network. Never expose port 4000 directly.
 - Share the join code only with your team.
 

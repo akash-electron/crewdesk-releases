@@ -23,5 +23,36 @@ mkdir -p "$DIR"
 cp -R "$tmp/crewdesk-server/." "$DIR/"
 echo ""
 echo "Crewdesk $(node -p "require('$DIR/package.json').version") is in $DIR"
+
+# A link that works from anywhere (Tailscale Funnel). Only this computer needs Tailscale; on the office Wi-Fi
+# apps and Claude use the office address, elsewhere this link, switching by themselves. Crewdesk finds the link itself.
+PORT="${PORT:-4000}"
+ask() { (: < /dev/tty) 2>/dev/null || return 1; printf "%s [Y/n] " "$1"; read -r a < /dev/tty || return 1; case "$a" in [nN]*) return 1;; esac; }
+TS=$(command -v tailscale || true)
+[ -z "$TS" ] && [ -x /Applications/Tailscale.app/Contents/MacOS/Tailscale ] && TS=/Applications/Tailscale.app/Contents/MacOS/Tailscale
+if [ -z "$TS" ] && [ "${CREWDESK_TAILSCALE:-ask}" != "no" ] && ask "Install Tailscale so your team can use Crewdesk from anywhere, not only on the office Wi-Fi?"; then
+  if [ "$(uname)" = "Darwin" ]; then
+    if command -v brew >/dev/null 2>&1; then brew install --cask tailscale && open -a Tailscale && TS=/Applications/Tailscale.app/Contents/MacOS/Tailscale
+    else echo "Get Tailscale from the Mac App Store or https://tailscale.com/download, sign in, then run this again."; fi
+  else
+    curl -fsSL https://tailscale.com/install.sh | sh && TS=$(command -v tailscale || true)
+  fi
+fi
+if [ -n "$TS" ]; then
+  SUDO=""; [ "$(uname)" != "Darwin" ] && [ "$(id -u)" != 0 ] && SUDO=sudo
+  if ! "$TS" status >/dev/null 2>&1; then
+    echo "Sign in to Tailscale (use the account your team will share):"
+    if [ "$(uname)" = "Darwin" ]; then open -a Tailscale; echo "Sign in from the Tailscale icon in the menu bar, then run this again for the link."; else $SUDO "$TS" up; fi
+  fi
+  if "$TS" status >/dev/null 2>&1 && ask "Turn on a public https link for Crewdesk (Tailscale Funnel)? Everything still needs a token or the join code."; then
+    echo "If Tailscale shows a link to allow Funnel, open it; this carries on by itself."
+    if $SUDO "$TS" funnel --bg "$PORT"; then echo "Link is on. Crewdesk finds it by itself a few seconds after it starts."
+    else echo "Funnel didn't turn on. Crewdesk still works on the office Wi-Fi; run: $TS funnel --bg $PORT"; fi
+  fi
+else
+  echo "Office Wi-Fi only for now. For a link that works from anywhere: install Tailscale, sign in, and run: tailscale funnel --bg $PORT"
+fi
+
+echo ""
 echo "Start it:   cd \"$DIR\" && OWNER_NAME=\"Your Name\" node server.js"
 echo "After that, owners can update it from the dashboard."
